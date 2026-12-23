@@ -16,7 +16,7 @@ body {
     font-size: 17px;
     line-height: 1.75;
     color: #263b36;
-    background: #233952;
+    background: #0b102b;
 }
 a { color: #165f58; text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -38,16 +38,14 @@ a:focus-visible { outline: 2px solid #165f58; outline-offset: 4px; border-radius
 strong, b { font-weight: 600; }
 p { margin: 0 0 16px; }
 
-/* Original pixel landscape. Only the artwork uses pixelated rendering. */
-body::before {
-    content: "";
+.starfield {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     z-index: -1;
     pointer-events: none;
-    background:
-        linear-gradient(90deg, rgba(16, 32, 48, .24), rgba(16, 32, 48, .07) 36%, rgba(16, 32, 48, .15)),
-        url("assets/pixel-alpine-world.png") center / cover no-repeat;
     image-rendering: pixelated;
 }
 .main-header {
@@ -121,18 +119,21 @@ body::before {
     .view-counter-total { font-size: 18px; }
 }
 
-/* Pixel frame with a calm, high-contrast reading surface. No text opacity. */
+/* Let the stars show through the reading surface without fading the text. */
 .content {
     flex: 1;
     min-width: 0;
     padding: 36px 38px 40px;
-    background: linear-gradient(90deg, rgba(242,247,231,.9), rgba(246,248,238,.97) 8%, rgba(246,248,238,.97) 92%, rgba(242,247,231,.9));
+    color: #1d2c26;
+    background: linear-gradient(90deg, rgba(242,247,231,.62), rgba(246,248,238,.68) 8%, rgba(246,248,238,.68) 92%, rgba(242,247,231,.62));
     border: 3px solid #29443e;
     border-radius: 0;
     box-shadow: 0 0 0 3px #bdd0b1, 0 0 0 5px #203746, 8px 8px 0 5px rgba(18,36,45,.45);
     position: relative;
     overflow-wrap: break-word;
 }
+.content a { color: #10352e; }
+.content a:focus-visible { outline-color: #10352e; }
 .content section { scroll-margin-top: 28px; }
 .content section + section { margin-top: 34px; }
 h2 {
@@ -144,7 +145,7 @@ h2 {
     line-height: 1.6;
     font-weight: 400;
     letter-spacing: -.6px;
-    color: #2d5043;
+    color: #1e342b;
 }
 .content section > p { max-width: 76ch; }
 .profile-section { display: flex; align-items: flex-start; gap: 28px; }
@@ -154,7 +155,7 @@ h2 {
 .contact-info p:last-child { margin: 10px 0 0; }
 .contact-info strong { font-size: 18px; color: #1c2b40; }
 .news-list, .publications-list, .experience-list { list-style: none; margin: 0; padding: 0; }
-.news-list li { padding: 12px 15px; border: 1px solid #bdccb0; border-left: 4px solid #648164; background: #e9efdd; }
+.news-list li { padding: 12px 15px; border: 1px solid #bdccb0; border-left: 4px solid #648164; background: rgba(233,239,221,.4); }
 
 /* Each publication uses one aligned column for title, authors and venue. */
 .publication-entry { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
@@ -163,9 +164,9 @@ h2 {
 .publication-body { grid-column: 2; min-width: 0; }
 .publication-body h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.55; font-weight: 600; color: #202f44; }
 .publication-body p { margin: 0; font-size: 15px; line-height: 1.7; }
-.publication-authors, .publication-status { color: #4b5c52; }
+.publication-authors, .publication-status { color: #23332b; }
 .author-self { text-decoration: underline; text-decoration-color: #839585; text-underline-offset: 3px; }
-.publication-venue { color: #226548; font-weight: 600; }
+.publication-venue { color: #133525; font-weight: 600; }
 /* Small, static conference badges; the venue text carries the meaning. */
 .publication-body .publication-venue {
     display: flex;
@@ -192,8 +193,8 @@ h2 {
 .experience-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .experience-heading span { min-width: 0; }
 .experience-logo { flex: 0 0 86px; width: 86px; height: 38px; object-fit: contain; }
-.experience-list em { font-size: 16px; color: #4b5c52; }
-.experience-list i { font-size: 15px; color: #4b5c52; }
+.experience-list em { font-size: 16px; color: #23332b; }
+.experience-list i { font-size: 15px; color: #23332b; }
 .awards-list { margin: 0; padding-left: 20px; }
 .awards-list li + li { margin-top: 6px; }
 
@@ -221,7 +222,7 @@ h2 {
 }
 @media print {
     body { background: #fff; color: #222; }
-    body::before, .sidebar { display: none; }
+    .starfield, .sidebar { display: none; }
     .main-header { color: #222; padding: 0 0 20px; }
     .main-header h1 { color: #222; text-shadow: none; }
     .container { display: block; padding: 0; }
